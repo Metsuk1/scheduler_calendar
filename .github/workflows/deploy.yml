@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -26,8 +26,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Build
-        # base берётся из GITHUB_REPOSITORY (см. vite.config.js),
-        # Client ID — из секрета репозитория VITE_GOOGLE_CLIENT_ID.
         env:
           VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
         run: |

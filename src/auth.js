@@ -22,8 +22,8 @@ function waitForGis(timeoutMs = 15000) {
 
 /** Подготовить token client заранее, чтобы окно входа открывалось сразу по клику. */
 export async function initAuth() {
-  if (!CONFIG.GOOGLE_CLIENT_ID || CONFIG.GOOGLE_CLIENT_ID.startsWith('PASTE_')) {
-    throw new AuthError('Не задан Google Client ID: впишите его в src/config.js (см. README).');
+  if (!CONFIG.GOOGLE_CLIENT_ID) {
+    throw new AuthError('Не задан Google Client ID: укажите VITE_GOOGLE_CLIENT_ID в файле .env (см. README) и перезапустите npm run dev.');
   }
   const oauth2 = await waitForGis();
   tokenClient = oauth2.initTokenClient({

@@ -11,16 +11,40 @@
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm test         # тесты парсера и сборки событий
-npm run build    # сборка в dist/
+cp .env.example .env   # и впишите свой Client ID (см. «Настройка Google Cloud»)
+npm run dev            # http://localhost:5173
+npm test               # тесты парсера и сборки событий
+npm run build          # сборка в dist/
+npm run preview        # проверить сборку: http://localhost:5173/scheduler_calendar/
 ```
+
+## Безопасность и приватность
+
+**Куда уходят данные таблицы.** Никуда, кроме Google Calendar, и только ваши события:
+- `.xlsx` читается в браузере. SheetJS входит в сборку сайта и ничего не загружает из сети.
+- В Google Calendar API отправляются только события выбранного человека: дата, время,
+  название «Дежурство (N ч)», часы. ФИО и чужие строки таблицы не отправляются никуда.
+- Выбранное ФИО и id календаря хранятся в `localStorage` вашего браузера.
+- Нет аналитики, счётчиков, внешних шрифтов и CDN. Единственный сторонний скрипт —
+  библиотека входа Google `accounts.google.com/gsi/client`.
+- **Content-Security-Policy** в собранном сайте (`vite.config.js`): браузер заблокирует любые
+  запросы, кроме `www.googleapis.com` и сервиса входа Google, даже если в код или зависимость
+  попадёт что-то лишнее. Плюс `referrer: no-referrer`.
+- GitHub Pages только раздаёт статические файлы; график туда не загружается.
+- `*.xlsx` в `.gitignore`, графики не попадут в репозиторий.
+
+**Client ID** хранится в `.env` (локально) и в секрете репозитория (для GitHub Actions),
+в коде и репозитории его нет. Но в собранном JS он **обязательно виден**: так устроен вход
+Google на сайтах без сервера, и это не уязвимость — Client ID не пароль. Защищают:
+- *Authorized JavaScript origins*: вход работает только с ваших адресов;
+- режим *Testing*: войти могут только тестовые пользователи;
+- client secret не используется вообще.
 
 ## Настройки — `src/config.js`
 
 | Параметр | Что это |
 |---|---|
-| `GOOGLE_CLIENT_ID` | OAuth Client ID (см. ниже). Он публичный, секрета в коде нет. |
+| `GOOGLE_CLIENT_ID` | Берётся из переменной `VITE_GOOGLE_CLIENT_ID` (`.env` / секрет GitHub). |
 | `SCOPES` | Запрашиваемые права (см. «Почему два scope»). |
 | `TIME_ZONE` | `Asia/Almaty` |
 | `CALENDAR_NAME` | `Дежурства` |
@@ -103,11 +127,15 @@ npm run build    # сборка в dist/
 
 ### 5. Вставить Client ID
 
-Откройте `src/config.js` и замените заглушку:
+**Локально:** скопируйте `.env.example` в `.env` и впишите ID, затем перезапустите `npm run dev`:
 
-```js
-GOOGLE_CLIENT_ID: '1234567890-abc...apps.googleusercontent.com',
 ```
+VITE_GOOGLE_CLIENT_ID=1234567890-abc...apps.googleusercontent.com
+```
+
+**Для GitHub:** в репозитории откройте **Settings → Secrets and variables → Actions →
+New repository secret**: имя `VITE_GOOGLE_CLIENT_ID`, значение — тот же ID.
+Без секрета сборка в Actions остановится с понятной ошибкой.
 
 Изменения origins в Google иногда применяются до 5–10 минут. Если сразу после настройки видна
 ошибка `origin_mismatch`, подождите немного.
@@ -131,6 +159,7 @@ GOOGLE_CLIENT_ID: '1234567890-abc...apps.googleusercontent.com',
    ```
    Файлы `*.xlsx` в `.gitignore`: графики с ФИО сотрудников не попадут в публичный репозиторий.
 3. В репозитории откройте **Settings → Pages → Build and deployment → Source** и выберите **GitHub Actions**.
+   Добавьте секрет `VITE_GOOGLE_CLIENT_ID` (см. шаг 5 настройки Google Cloud).
 4. Workflow `.github/workflows/deploy.yml` запускается при каждом push в `main`
    (и вручную: **Actions → Deploy to GitHub Pages → Run workflow**). Он ставит зависимости,
    прогоняет тесты, собирает сайт и публикует его.
@@ -140,7 +169,7 @@ GOOGLE_CLIENT_ID: '1234567890-abc...apps.googleusercontent.com',
 
 | Симптом | Что делать |
 |---|---|
-| «Не задан Google Client ID» | Впишите Client ID в `src/config.js`. |
+| «Не задан Google Client ID» | Локально: создайте `.env` и перезапустите `npm run dev`. На GitHub: добавьте секрет `VITE_GOOGLE_CLIENT_ID`. |
 | `Error 400: origin_mismatch` | В Client ID добавьте точный origin: `https://<user>.github.io` (без пути) или `http://localhost:5173`. |
 | `Error 403: access_denied` | Ваш email не добавлен в **Test users**. |
 | Окно входа не открывается | Разрешите всплывающие окна для сайта. |

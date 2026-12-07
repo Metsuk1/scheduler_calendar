@@ -25,7 +25,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build   # base берётся из GITHUB_REPOSITORY (см. vite.config.js)
+      - name: Build
+        # base берётся из GITHUB_REPOSITORY (см. vite.config.js),
+        # Client ID — из секрета репозитория VITE_GOOGLE_CLIENT_ID.
+        env:
+          VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
+        run: |
+          if [ -z "$VITE_GOOGLE_CLIENT_ID" ]; then
+            echo "::error::Не задан секрет VITE_GOOGLE_CLIENT_ID (Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
+          npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

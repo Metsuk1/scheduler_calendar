@@ -1,8 +1,11 @@
-// Настройки приложения. Секретов здесь нет: OAuth Client ID публичный по своей природе.
+// Настройки приложения. Секретов здесь нет.
 
 export const CONFIG = {
-  // OAuth Client ID типа «Web application» из Google Cloud Console (см. README).
-  GOOGLE_CLIENT_ID: 'PASTE_YOUR_CLIENT_ID.apps.googleusercontent.com',
+  // OAuth Client ID типа «Web application» (см. README).
+  // Берётся из переменной VITE_GOOGLE_CLIENT_ID: локально — из файла .env,
+  // на GitHub — из секрета репозитория. В репозиторий он не попадает, но в собранном
+  // сайте виден (так устроен вход Google без сервера; защищают Authorized JavaScript origins).
+  GOOGLE_CLIENT_ID: import.meta.env?.VITE_GOOGLE_CLIENT_ID || '',
 
   // calendar.app.created — создавать свои календари и управлять событиями в них.
   // calendar.calendarlist.readonly — только чтобы найти уже созданный календарь

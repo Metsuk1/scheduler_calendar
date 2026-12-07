@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a73e8" />
+    <title>Напоминания о дежурствах</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Напоминания о дежурствах</h1>
+      <div id="auth" class="auth">
+        <button id="signin-btn" type="button" class="secondary">Войти через Google</button>
+        <span id="signed-in" class="signed-in" hidden>
+          Вы вошли
+          <button id="signout-btn" type="button" class="link">Выйти</button>
+        </span>
+      </div>
+    </header>
+    <p id="auth-error" class="error page-error" hidden></p>
+
+    <main>
+      <section class="card" id="step-file">
+        <h2><span class="step">1</span> График дежурств</h2>
+        <label class="file-btn">
+          <input id="file-input" type="file"
+            accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+          <span>Выбрать файл .xlsx</span>
+        </label>
+        <p class="hint">Файл читается прямо в браузере и никуда не отправляется.</p>
+        <p id="file-info" class="info" hidden></p>
+        <p id="file-error" class="error" hidden></p>
+        <details id="warnings" class="warnings" hidden>
+          <summary></summary>
+          <ul></ul>
+        </details>
+      </section>
+
+      <section class="card" id="step-person" hidden>
+        <h2><span class="step">2</span> Месяц и сотрудник</h2>
+        <div class="row">
+          <label class="field">
+            <span>Месяц</span>
+            <output id="month-name" class="static"></output>
+          </label>
+          <label class="field">
+            <span>Год</span>
+            <input id="year-input" type="number" inputmode="numeric" min="2000" max="2100" step="1" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Ф.И.О.</span>
+          <select id="fio-select">
+            <option value="">— выберите себя —</option>
+          </select>
+        </label>
+        <p id="month-error" class="error" hidden></p>
+      </section>
+
+      <section class="card" id="step-duties" hidden>
+        <h2><span class="step">3</span> Ваши дежурства</h2>
+        <p id="duties-summary" class="info"></p>
+        <ul id="duties-list" class="duties"></ul>
+        <p class="hint" id="replace-hint"></p>
+        <button id="sync-btn" type="button" class="primary">Добавить в Google Календарь</button>
+
+        <div id="progress" class="progress" hidden>
+          <progress id="progress-bar" max="1" value="0"></progress>
+          <p id="progress-text"></p>
+        </div>
+        <div id="result" class="result" hidden></div>
+        <ul id="log" class="log"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Данные графика не покидают ваш браузер. Сайт пишет только в свой календарь «Дежурства».
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

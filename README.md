@@ -148,7 +148,7 @@ New repository secret**: имя `VITE_GOOGLE_CLIENT_ID`, значение — т
    Путь сайта будет `https://<user>.github.io/<репозиторий>/`.
    `base` в `vite.config.js` подставляется автоматически из имени репозитория при сборке в Actions.
    Локально по умолчанию используется `scheduler_calendar`.
-2. Загрузите код в ветку `main`:
+2. Загрузите код на GitHub:
    ```bash
    git init
    git add .
@@ -160,7 +160,7 @@ New repository secret**: имя `VITE_GOOGLE_CLIENT_ID`, значение — т
    Файлы `*.xlsx` в `.gitignore`: графики с ФИО сотрудников не попадут в публичный репозиторий.
 3. В репозитории откройте **Settings → Pages → Build and deployment → Source** и выберите **GitHub Actions**.
    Добавьте секрет `VITE_GOOGLE_CLIENT_ID` (см. шаг 5 настройки Google Cloud).
-4. Workflow `.github/workflows/deploy.yml` запускается при каждом push в `main`
+4. Workflow `.github/workflows/deploy.yml` запускается при каждом push в `main` или `master`
    (и вручную: **Actions → Deploy to GitHub Pages → Run workflow**). Он ставит зависимости,
    прогоняет тесты, собирает сайт и публикует его.
 5. Через минуту-две сайт будет доступен по адресу `https://<user>.github.io/<репозиторий>/`.
@@ -171,6 +171,7 @@ New repository secret**: имя `VITE_GOOGLE_CLIENT_ID`, значение — т
 |---|---|
 | «Не задан Google Client ID» | Локально: создайте `.env` и перезапустите `npm run dev`. На GitHub: добавьте секрет `VITE_GOOGLE_CLIENT_ID`. |
 | `Error 400: origin_mismatch` | В Client ID добавьте точный origin: `https://<user>.github.io` (без пути) или `http://localhost:5173`. |
+| «не включён Google Calendar API» / `has not been used in project` | Включите Google Calendar API в том же проекте, где создан Client ID, и подождите 2–5 минут. |
 | `Error 403: access_denied` | Ваш email не добавлен в **Test users**. |
 | Окно входа не открывается | Разрешите всплывающие окна для сайта. |
 | Не приходят уведомления на телефоне | В приложении Google Календарь убедитесь, что календарь «Дежурства» включён и синхронизируется. |

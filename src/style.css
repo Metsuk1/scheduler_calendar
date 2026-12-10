@@ -39,7 +39,6 @@ body {
   border-bottom: 1px solid var(--border);
 }
 .topbar h1 { margin: 0; font-size: 1.2rem; }
-.signed-in { color: var(--ok); font-weight: 500; }
 
 main {
   max-width: 640px;
@@ -93,18 +92,60 @@ button.primary {
   margin-top: 4px;
 }
 button.primary:not(:disabled):hover { background: var(--primary-dark); }
-button.secondary {
+/* Кнопка входа в стиле Google (светлая тема из Google Sign-In branding guidelines) */
+button.gsi-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px 0 12px;
+  height: 44px;
   background: #fff;
-  border-color: var(--border);
-  color: var(--text);
+  border: 1px solid #747775;
+  border-radius: 22px;
+  color: #1f1f1f;
+  font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  transition: background-color 0.15s, box-shadow 0.15s;
 }
-button.link {
-  background: none;
-  color: var(--primary);
-  padding: 4px 6px;
-  min-height: auto;
-  text-decoration: underline;
+button.gsi-btn:hover {
+  background: #f8faff;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
 }
+button.gsi-btn:active { background: #eef3fd; }
+button.gsi-btn:focus-visible { outline: 3px solid #a8c7fa; outline-offset: 2px; }
+.gsi-logo { width: 20px; height: 20px; flex: none; }
+
+.signed-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.signed-in-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  background: var(--ok-bg);
+  color: var(--ok);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+button.signout-btn {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid #747775;
+  color: #1f1f1f;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+button.signout-btn:hover { background: #f1f3f4; }
 
 .file-btn { display: block; }
 .file-btn input {

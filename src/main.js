@@ -276,6 +276,10 @@ function errorText(e) {
       renderAuth();
       return 'Сессия Google истекла. Нажмите кнопку ещё раз — потребуется войти заново.';
     }
+    if (e.status === 403 && /accessNotConfigured|has not been used|is disabled/i.test(`${e.reason} ${e.message}`)) {
+      return 'В проекте Google Cloud не включён Google Calendar API. Откройте APIs & Services → Library → '
+        + 'Google Calendar API → Enable (в том же проекте, где создан Client ID), подождите 2–5 минут и повторите.';
+    }
     if (e.status === 403 && /insufficient|scope/i.test(`${e.reason} ${e.message}`)) {
       invalidate();
       renderAuth();
